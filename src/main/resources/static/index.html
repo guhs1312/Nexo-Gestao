@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080f27">
+    <title>Nexo Gestão | Início</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/nexo-theme.css?v=20261111">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Nexo Gestão, início">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            <span class="brand-copy"><strong>nexo</strong><small>GESTÃO TÉCNICA</small></span>
+        </a>
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+        <nav class="navigation" aria-label="Menu principal">
+            <a class="nav-link active" href="/" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                Início
+            </a>
+            <a class="nav-link" href="/vendas.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+                Vendas
+                <span class="nav-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="nav-link" href="/caixa.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M7 6V4h10v2M3 11h18M8 15h3"/></svg>
+                Caixa
+                <span class="nav-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="nav-link" href="/gestao.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/></svg>Gestão<span class="nav-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-link" href="/clientes.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A5.5 5.5 0 0 1 8 13h2a5.5 5.5 0 0 1 5.5 5.5V20M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a5.5 5.5 0 0 1 3.5 5.2V20"/></svg>
+                Clientes
+                <span class="nav-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="nav-link" href="/equipamentos.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h6"/></svg>
+                Produtos com defeito
+                <span class="nav-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="nav-link" href="/ordens.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 12h6M10 16h6"/></svg>
+                Ordens de serviço
+                <span class="nav-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="nav-link" href="/estoque.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10M7.5 5l9 4"/></svg>
+                Estoque e materiais
+                <span class="nav-arrow" aria-hidden="true">↗</span>
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon" aria-hidden="true">?</div>
+            <div><strong>Feito para o seu negócio</strong><span>Uma gestão simples, em um só lugar.</span></div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="breadcrumb">Workspace <span>/</span> Início</div>
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span class="status-label">Tudo em ordem</span>
+                <span class="avatar" aria-label="Perfil da loja">L</span>
+            </div>
+        </header>
+
+        <div class="page-content dashboard-content">
+            <section class="welcome-row">
+                <div>
+                    <p class="eyebrow">SEU NEGÓCIO, MAIS ORGANIZADO</p>
+                    <h1>Bom dia, <span class="heading-accent">vamos trabalhar?</span></h1>
+                    <p class="page-subtitle">Acesse rapidamente as ferramentas da sua loja.</p>
+                </div>
+                <div class="date-chip"><span class="calendar-icon" aria-hidden="true">▦</span><span id="current-date"></span></div>
+            </section>
+
+            <section class="hub-section" aria-labelledby="hub-heading">
+                <div class="section-heading">
+                    <div><h2 id="hub-heading">Seu espaço de trabalho</h2><p>Escolha uma área para continuar.</p></div>
+                    <span class="section-count">07 módulos disponíveis</span>
+                </div>
+
+                <a class="module-card sales-module" href="/vendas.html">
+                    <div class="module-icon sales-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+                    </div>
+                    <div class="module-copy">
+                        <span class="module-tag">DISPONÍVEL AGORA</span>
+                        <h3>Vendas</h3>
+                        <p>Monte uma venda, adicione produtos ou serviços e acompanhe o total.</p>
+                        <span class="module-cta">Acessar vendas <span aria-hidden="true">→</span></span>
+                    </div>
+                    <span class="module-corner-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <div class="coming-soon-grid" aria-label="Outros módulos">
+                    <a class="coming-card available-card" href="/equipamentos.html"><span class="coming-icon equipment-coming-icon" aria-hidden="true">⌘</span><div><strong>Produtos com defeito</strong><span>Cadastrar equipamento</span></div><span class="available-arrow" aria-hidden="true">↗</span></a>
+                    <a class="coming-card available-card" href="/ordens.html"><span class="coming-icon inventory-coming-icon" aria-hidden="true">▤</span><div><strong>Ordens de serviço</strong><span>Orçamentos e execução</span></div><span class="available-arrow" aria-hidden="true">↗</span></a>
+                    <a class="coming-card available-card" href="/clientes.html"><span class="coming-icon client-coming-icon" aria-hidden="true">♙</span><div><strong>Clientes</strong><span>Cadastrar e consultar</span></div><span class="available-arrow" aria-hidden="true">↗</span></a>
+                    <a class="coming-card available-card" href="/estoque.html"><span class="coming-icon inventory-coming-icon" aria-hidden="true">▦</span><div><strong>Estoque e materiais</strong><span>Produtos, fornecedores e movimentações</span></div><span class="available-arrow" aria-hidden="true">↗</span></a>
+                    <a class="coming-card available-card" href="/caixa.html"><span class="coming-icon inventory-coming-icon" aria-hidden="true">$</span><div><strong>Caixa</strong><span>Entradas, saídas e saldo</span></div><span class="available-arrow" aria-hidden="true">↗</span></a>
+                    <a class="coming-card available-card" href="/gestao.html"><span class="coming-icon inventory-coming-icon" aria-hidden="true">▥</span><div><strong>Gestão</strong><span>Indicadores, margens e comparativos</span></div><span class="available-arrow" aria-hidden="true">↗</span></a>
+                </div>
+            </section>
+
+            <footer class="page-footer"><span>Nexo Gestão</span><span>Simples para você. Completo para o seu negócio.</span></footer>
+        </div>
+    </main>
+</div>
+</body>
+</html>

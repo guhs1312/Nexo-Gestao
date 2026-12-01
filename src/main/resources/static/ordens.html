@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080f27">
+    <title>Nexo Gestão | Ordens de serviço</title>
+    <link rel="stylesheet" href="/css/styles.css?v=20261112-2">
+    <link rel="stylesheet" href="/css/nexo-theme.css?v=20261111">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/ordens.js?v=20261112-2" defer></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Nexo Gestão, início">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            <span class="brand-copy"><strong>nexo</strong><small>GESTÃO TÉCNICA</small></span>
+        </a>
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+        <nav class="navigation" aria-label="Menu principal">
+            <a class="nav-link" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>Início</a>
+            <a class="nav-link" href="/vendas.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>Vendas<span class="nav-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-link" href="/caixa.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M7 6V4h10v2M3 11h18M8 15h3"/></svg>Caixa<span class="nav-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-link" href="/gestao.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/></svg>Gestão<span class="nav-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-link" href="/clientes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A5.5 5.5 0 0 1 8 13h2a5.5 5.5 0 0 1 5.5 5.5V20M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a5.5 5.5 0 0 1 3.5 5.2V20"/></svg>Clientes<span class="nav-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-link" href="/equipamentos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h6"/></svg>Produtos com defeito<span class="nav-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-link active" href="/ordens.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 12h6M10 16h6"/></svg>Ordens de serviço<span class="nav-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-link" href="/estoque.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10M7.5 5l9 4"/></svg>Estoque e materiais<span class="nav-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="sidebar-bottom"><div class="sidebar-help-icon" aria-hidden="true">?</div><div><strong>Feito para o seu negócio</strong><span>Uma gestão simples, em um só lugar.</span></div></div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="breadcrumb"><a href="/">Workspace</a> <span>/</span> Ordens de serviço</div>
+            <div class="topbar-right"><span class="status-dot"></span><span class="status-label">Persistência no PostgreSQL local</span><span class="avatar" aria-label="Perfil da loja">L</span></div>
+        </header>
+
+        <div class="page-content work-orders-content">
+            <section class="sales-heading">
+                <div>
+                    <a class="back-link" href="/"><span aria-hidden="true">←</span> Voltar ao início</a>
+                    <p class="eyebrow sales-eyebrow">ATENDIMENTO TÉCNICO</p>
+                    <h1>Ordens de <span class="heading-accent">serviço</span></h1>
+                    <p class="page-subtitle">Cada equipamento com defeito abre uma OS automaticamente.</p>
+                </div>
+                <div class="sale-badge"><span class="sale-badge-dot"></span> Numeração automática</div>
+            </section>
+
+            <div class="work-orders-toolbar">
+                <div><h2 id="orders-heading">Ordens em aberto</h2><p id="orders-count">Carregando ordens...</p></div>
+                <div class="work-orders-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="orders-search" type="search" placeholder="Buscar por OS, cliente, equipamento ou defeito" aria-label="Buscar ordens de serviço">
+                </div>
+            </div>
+            <nav class="work-orders-tabs" aria-label="Filtrar ordens de serviço">
+                <button class="work-orders-tab active" type="button" data-orders-tab="OPEN" aria-selected="true">Em aberto</button>
+                <button class="work-orders-tab" type="button" data-orders-tab="COMPLETED" aria-selected="false">Ordens finalizadas</button>
+            </nav>
+            <p id="orders-notice" class="notice work-orders-notice" role="status" aria-live="polite" hidden></p>
+            <div id="orders-empty" class="panel work-orders-empty" hidden>
+                <div class="empty-icon" aria-hidden="true"><span>▤</span></div>
+                <strong>Nenhuma ordem de serviço</strong>
+                <span>Cadastre um produto com defeito para gerar a primeira OS automaticamente.</span>
+                <a class="secondary-button empty-link" href="/equipamentos.html">Cadastrar produto com defeito</a>
+            </div>
+            <div id="orders-list" class="work-orders-grid"></div>
+            <footer class="page-footer"><span>Nexo Gestão</span><span>Simples para você. Completo para o seu negócio.</span></footer>
+        </div>
+    </main>
+</div>
+
+<dialog id="order-dialog" class="order-dialog" aria-labelledby="order-dialog-title">
+    <div class="order-dialog-header">
+        <div><p class="eyebrow">DETALHES DA ORDEM DE SERVIÇO</p><h2 id="order-dialog-title">OS</h2></div>
+        <button id="close-order-dialog" class="dialog-close" type="button" aria-label="Fechar detalhes">×</button>
+    </div>
+    <div id="order-dialog-notice" class="notice dialog-notice" role="status" aria-live="polite" hidden></div>
+    <div id="order-details" class="order-details"></div>
+    <section class="order-budget-section">
+        <div class="order-section-heading"><h3>Orçamento</h3><span>Preços cobrados e mão de obra; custo das peças é apurado no consumo</span></div>
+        <label class="labor-field"><span>Mão de obra (R$)</span><input id="order-labor" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+        <div class="material-search-area">
+            <label for="material-search">Adicionar peças e materiais</label>
+            <div class="material-search-box"><span aria-hidden="true">⌕</span><input id="material-search" type="search" placeholder="Buscar por código ou descrição da peça" autocomplete="off"></div>
+            <p class="field-help">Os resultados mostram estoque físico, quantidade reservada e disponível. As peças só baixam do estoque quando consumidas.</p>
+            <div id="material-search-results" class="material-search-results" aria-live="polite" hidden></div>
+        </div>
+        <div id="order-material-lines" class="order-material-lines"></div>
+        <div class="order-estimate-total"><span>Total do orçamento</span><strong id="order-estimate-total">R$ 0,00</strong></div>
+        <div id="order-payment-field" class="order-payment-field" hidden>
+            <label for="order-payment-method">Forma de pagamento</label>
+            <select id="order-payment-method" name="paymentMethod" required>
+                <option value="" selected disabled>Selecione a forma de pagamento</option>
+                <option value="CASH">Dinheiro</option>
+                <option value="DEBIT">Débito</option>
+                <option value="CREDIT">Crédito</option>
+                <option value="PIX">Pix</option>
+                <option value="CHECK">Cheque</option>
+                <option value="BOLETO">Boleto</option>
+            </select>
+            <small class="field-help">Obrigatória para finalizar a OS.</small>
+            <label for="order-settlement-status">Situação do recebimento</label>
+            <select id="order-settlement-status" required>
+                <option value="" selected disabled>Confirme se recebeu ou ficou pendente</option>
+                <option value="SETTLED">Já recebido</option>
+                <option value="PENDING">Pendente</option>
+            </select>
+            <small class="field-help">A forma de pagamento não confirma a liquidação.</small>
+            <div id="order-expected-fields" class="client-field" hidden>
+                <label for="order-expected-at">Previsão de recebimento</label>
+                <input id="order-expected-at" type="datetime-local">
+            </div>
+        </div>
+    </section>
+    <div class="order-dialog-actions">
+        <span id="order-status-message" class="order-status-message"></span>
+        <div>
+            <button id="save-quote" class="secondary-button" type="button">Salvar orçamento e baixar PDF</button>
+            <button id="save-order-changes" class="secondary-button" type="button" hidden>Salvar alterações</button>
+            <button id="download-order-pdf" class="secondary-button" type="button">Baixar PDF atualizado</button>
+            <button id="start-order" class="primary-button" type="button">Salvar OS e iniciar trabalho</button>
+            <button id="finish-order" class="primary-button" type="button" hidden>Finalizar OS</button>
+        </div>
+    </div>
+</dialog>
+</body>
+</html>
